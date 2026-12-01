@@ -29,6 +29,7 @@ ENTRY = (
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
     assert ENTRY.strip(), "entry must not be only whitespace"
+    assert "\n" not in ENTRY, "entry must be a single line (gate: one line, 1-160 chars)"
     os.makedirs("/output", exist_ok=True)
     # No trailing newline: the file holds exactly the one line.
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
